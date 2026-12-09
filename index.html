@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asystent Karmienia Jagniąt</title>
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #059669;
+      --brand-light: #ecfdf5;
+      --brand-dark: #065f46;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.02);
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    
+    .header-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+    }
+
+    .brand-title p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .logo-container {
+      background: var(--brand-light);
+      color: var(--brand);
+      padding: 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Global Info Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-card-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .info-card-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .info-card-sub {
+      font-size: 0.75rem;
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    /* Warning banner */
+    .alert-banner {
+      background: var(--warning-light);
+      border: 1px solid #fef3c7;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: #92400e;
+    }
+
+    .alert-banner p {
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .alert-banner h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* Sound notification control panel */
+    .sound-control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sound-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sound-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sound-info-text h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .sound-info-text p {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Switch button styling */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+    }
+
+    .switch input { 
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #cbd5e1;
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--brand);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .test-alarm-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .test-alarm-btn:hover {
+      background: var(--border);
+    }
+
+    /* Tabs */
+    .tabs-container {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Schedule View styling */
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .schedule-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .day-selector-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .day-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .day-pill.active {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    /* Feeding Timeline Items */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-item.next-up {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px var(--brand-light), var(--shadow);
+    }
+
+    .timeline-item.completed {
+      opacity: 0.75;
+      background: #fcfcfd;
+    }
+
+    .timeline-item.skipped {
+      opacity: 0.6;
+      border-style: dashed;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .time-badge {
+      background: #f1f5f9;
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timeline-item.next-up .time-badge {
+      background: var(--brand);
+      color: white;
+    }
+
+    .status-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-badge.pending {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .status-badge.next {
+      background: var(--brand-light);
+      color: var(--brand-dark);
+    }
+
+    .status-badge.done {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-badge.skip {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .item-details {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lamb-dose-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .lamb-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .dose-value {
+      font-weight: 800;
+      color: var(--ink);
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .timeline-item.next-up .dose-value {
+      background: #cbd5e1;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .btn-confirm {
+      background: var(--brand);
+      color: white;
+      border-color: var(--brand);
+    }
+
+    .btn-confirm:hover {
+      background: var(--brand-dark);
+    }
+
+    .btn-skip {
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .btn-skip:hover {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: #fee2e2;
+    }
+
+    .btn-undo {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Veterinary Tips View */
+    .tips-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tips-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .tips-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    .tips-card ul {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tips-card li {
+      font-size: 0.85rem;
+      position: relative;
+      padding-left: 18px;
+      color: #334155;
+    }
+
+    .tips-card li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--brand);
+      font-weight: bold;
+    }
+
+    /* History and Stats View */
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 0.8rem;
+    }
+
+    /* Modals & Alarm Screen overlay */
+    .alarm-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.95);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: white;
+      text-align: center;
+    }
+
+    .alarm-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 400px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .alarm-icon-box {
+      background: var(--brand);
+      padding: 24px;
+      border-radius: 50%;
+      box-shadow: 0 0 30px var(--brand);
+    }
+
+    .alarm-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .alarm-subtitle {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .alarm-btn {
+      background: var(--brand);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4);
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Custom settings footer / dev tools */
+    .dev-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .dev-panel-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .dev-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .dev-btn {
+      background: #f1f5f9;
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div class="brand-title">
+        <div class="logo-container">
+          <i data-lucide="activity" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+          <h1>Asystent Owczarza</h1>
+          <p>Grafik Karmienia Jagniąt</p>
+        </div>
+      </div>
+      <div id="clock-display" style="font-size: 1.1rem; font-weight: 800; color: var(--brand);">18:00</div>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Info Stats Row -->
+    <div class="info-grid">
+      <div class="info-card" style="border-left: 4px solid var(--brand);">
+        <span class="info-card-label">Młodsze bliźnięta</span>
+        <span class="info-card-value">2 szt. (Waga ~4kg)</span>
+        <span class="info-card-sub">Bez matki (Mleko krowie)</span>
+      </div>
+      <div class="info-card" style="border-left: 4px solid var(--accent);">
+        <span class="info-card-label">Starsza parka</span>
+        <span class="info-card-value">2 szt. (2 dni starsze)</span>
+        <span class="info-card-sub">Przy matce + Dokarmianie</span>
+      </div>
+    </div>
+
+    <!-- Alert / Important Guideline -->
+    <div class="alert-banner">
+      <i data-lucide="alert-triangle" style="flex-shrink: 0; width: 20px; height: 20px; color: var(--warning);"></i>
+      <div>
+        <h4>Ważne przy mleku krowim:</h4>
+        <p>Mleko podawaj zawsze podgrzane do <strong>38-39°C</strong>. Starsze jagnięta przy matce zawsze najpierw dopuszczaj do ssania matki na 15 minut, a butelkę z mlekiem krowim dawaj jako dopełnienie.</p>
+      </div>
+    </div>
+
+    <!-- Alarm sound Control Panel -->
+    <div class="sound-control-panel">
+      <div class="sound-row">
+        <div class="sound-info">
+          <i data-lucide="bell-ring" style="color: var(--brand); width: 20px; height: 20px;"></i>
+          <div class="sound-info-text">
+            <h3>Powiadomienia i Alarm Dźwiękowy</h3>
+            <p>Zasygnalizuje następne karmienie dzwonkiem w aplikacji</p>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="sound-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <button class="test-alarm-btn" onclick="app.playTestAlarm()">
+        <i data-lucide="volume-2" style="width: 16px; height: 16px;"></i>
+        Przetestuj dźwięk alarmu
+      </button>
+    </div>
+
+    <!-- View Switching Tabs -->
+    <div class="tabs-container">
+      <button class="tab-btn active" onclick="app.switchTab('schedule')" id="tab-schedule">
+        <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+        Grafik Karmień
+      </button>
+      <button class="tab-btn" onclick="app.switchTab('tips')" id="tab-tips">
+        <i data-lucide="heart-pulse" style="width: 16px; height: 16px;"></i>
+        Wskazówki i Objawy
+      </button>
+      <button class="tab-btn" onclick="app.switchTab('history')" id="tab-history">
+        <i data-lucide="history" style="width: 16px; height: 16px;"></i>
+        Historia i Statystyki
+      </button>
+    </div>
+
+    <!-- SCHEDULE VIEW -->
+    <div id="view-schedule" class="tab-content">
+      <div class="schedule-header">
+        <h2 class="schedule-title">Kalendarz karmienia dzień po dniu:</h2>
+      </div>
+
+      <!-- Day selector pills -->
+      <div class="day-selector-pills" id="day-selector">
+        <!-- JS generated pills -->
+      </div>
+
+      <!-- Feeding Timeline Items -->
+      <div class="timeline" id="timeline-container">
+        <!-- JS generated timeline items -->
+      </div>
+    </div>
+
+    <!-- TIPS VIEW -->
+    <div id="view-tips" class="tab-content" style="display: none;">
+      <div class="tips-section">
+        
+        <div class="tips-card" style="border-top: 4px solid var(--warning);">
+          <h3><i data-lucide="alert-circle" style="color: var(--warning);"></i> Na co uważać w najbliższych dniach?</h3>
+          <ul>
+            <li><strong>Konsystencja kału:</strong> Jeśli u młodszych bliźniąt pojawi się żółtawa, wodnista biegunka, natychmiast zmniejsz ilość podawanego mleka o połowę na jedno-dwa karmienia i uzupełnij brakującą objętość ciepłą wodą z glukozą lub elektrolitami.</li>
+            <li><strong>Zachowanie:</strong> Zdrowe jagnię po karmieniu powinno iść spać w suchym, ciepłym kącie. Jeśli stale piszczy, oznacza to, że jest mu zimno lub jest głodne.</li>
+            <li><strong>Osowiałość:</strong> Jeśli stoi osowiałe z opuszczoną głową – zmierz temperaturę (prawidłowa to ok. 39-40°C).</li>
+          </ul>
+        </div>
+
+        <div class="tips-card" style="border-top: 4px solid var(--brand);">
+          <h3><i data-lucide="check" style="color: var(--brand);"></i> Jak dokarmiać starsze jagnię przy matce</h3>
+          <ul>
+            <li><strong>Najpierw matka:</strong> Pozwól mu najpierw ssać matkę, a dopiero po ok. 15-20 minutach zaproponuj butelkę z mlekiem krowim. Wypije tylko tyle, ile potrzebuje na dopchanie.</li>
+            <li><strong>Nocna przerwa:</strong> Starsze jagnięta (2-3 dniowe) przy matce nie muszą być karmione w nocy, o ile wieczorem (ok. 22:00-23:00) dostaną solidną porcję.</li>
+          </ul>
+        </div>
+
+        <div class="tips-card" style="border-top: 4px solid var(--accent);">
+          <h3><i data-lucide="milk" style="color: var(--accent);"></i> Higiena i Przygotowanie Mleka</h3>
+          <ul>
+            <li><strong>Profilaktyka wzdęć (Bloat):</strong> Mleko krowie ma mniej tłuszczu a więcej laktozy, co sprzyja wzdęciom. Pilnuj spokojnego i powolnego picia ze smoczka.</li>
+            <li><strong>Higiena:</strong> Butelki i smoczki muszą być dokładnie myte i wyparzane po każdym użyciu.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- HISTORY & STATS VIEW -->
+    <div id="view-history" class="tab-content" style="display: none;">
+      <div class="history-card">
+        <h3 style="font-size: 1rem; margin-bottom: 8px;">Podsumowanie Ostatnich 24h</h3>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">Automatycznie zlicza karmienia oznaczone jako ukończone.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div style="background: var(--bg); padding: 12px; border-radius: 8px; text-align: center;">
+            <div style="font-size: 1.4rem; font-weight: 800; color: var(--brand);" id="stats-younger">0 / 0</div>
+            <div style="font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase;">Młodsze bliźnięta</div>
+          </div>
+          <div style="background: var(--bg); padding: 12px; border-radius: 8px; text-align: center;">
+            <div style="font-size: 1.4rem; font-weight: 800; color: var(--accent);" id="stats-older">0 / 0</div>
+            <div style="font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase;">Dokarmiane Starsze</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-card">
+        <h3 style="font-size: 1rem; margin-bottom: 8px;">Dziennik Zdarzeń (Zapisane czynności)</h3>
+        <div class="history-list" id="history-log">
+          <!-- JS dynamic log items -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Developer and Tester Panel -->
+    <div class="dev-panel">
+      <div class="dev-panel-title">Narzędzia Symulacji i Przyspieszania Czasu</div>
+      <p style="font-size: 0.75rem; color: var(--muted); margin-bottom: 10px;">Pomocne przy testowaniu alarmu oraz ręcznym przesuwaniu pory dnia.</p>
+      <div class="dev-actions">
+        <button class="dev-btn" onclick="app.simulateTimeStep(1)">Przesuń o +1 godz.</button>
+        <button class="dev-btn" onclick="app.simulateTimeStep(3)">Przesuń o +3 godz.</button>
+        <button class="dev-btn" onclick="app.resetData()" style="grid-column: span 2; background: var(--danger-light); color: var(--danger);">Resetuj całą historię i stany</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Alarm Overlay triggered on feeding time -->
+  <div class="alarm-overlay" id="alarm-screen">
+    <div class="alarm-content">
+      <div class="alarm-icon-box">
+        <i data-lucide="bell" style="width: 48px; height: 48px; color: white;"></i>
+      </div>
+      <div class="alarm-title">Czas na Karmienie!</div>
+      <div class="alarm-subtitle" id="alarm-desc"></div>
+      <button class="alarm-btn" onclick="app.stopAlarmAndConfirm()">Potwierdź karmienie</button>
+      <button class="dev-btn" onclick="app.dismissAlarm()" style="color: white; background: transparent; border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 8px 16px;">Wycisz alarm</button>
+    </div>
+  </div>
+
+  <script>
+    // System definitions for schedules
+    const STAGES = {
+      DAY2: {
+        id: "day2",
+        label: "Doba 2 (Pierwsze 24h+)",
+        youngerDose: "100-120 ml",
+        olderDose: "120-150 ml",
+        intervals: [
+          { time: "19:00", younger: true, older: false, note: "Bliźnięta: 100-120ml" },
+          { time: "22:00", younger: true, older: true, note: "Bliźnięta: 120ml | Starsze: 150ml (ostatnie)" },
+          { time: "01:00", younger: true, older: false, note: "Karmienie nocne bliźniąt (120ml)" },
+          { time: "04:00", younger: true, older: false, note: "Karmienie nocne bliźniąt (120ml)" },
+          { time: "07:00", younger: true, older: true, note: "Bliźnięta: 120ml | Starsze: 150ml" },
+          { time: "10:00", younger: true, older: true, note: "Bliźnięta: 120ml | Starsze: 150ml" },
+          { time: "13:00", younger: true, older: true, note: "Bliźnięta: 120ml | Starsze: 150ml" },
+          { time: "16:00", younger: true, older: true, note: "Bliźnięta: 120ml | Starsze: 150ml" }
+        ]
+      },
+      DAYS3_4: {
+        id: "days3_4",
+        label: "Dni 3-4 (Stały Rytm)",
+        youngerDose: "150 ml",
+        olderDose: "150 ml",
+        intervals: [
+          { time: "06:00", younger: true, older: true, note: "Bliźnięta: 150ml | Starsze: 150ml" },
+          { time: "10:00", younger: true, older: true, note: "Bliźnięta: 150ml | Starsze: 150ml" },
+          { time: "14:00", younger: true, older: true, note: "Bliźnięta: 150ml | Starsze: 150ml" },
+          { time: "18:00", younger: true, older: true, note: "Bliźnięta: 150ml | Starsze: 150ml" },
+          { time: "22:00", younger: true, older: true, note: "Bliźnięta: 150ml | Starsze: 150ml" },
+          { time: "02:00", younger: true, older: false, note: "Tylko młodsze bliźnięta (jedyna pobudka)" }
+        ]
+      },
+      DAY5_PLUS: {
+        id: "day5_plus",
+        label: "Od dnia 5 (Bez nocy)",
+        youngerDose: "180-200 ml",
+        olderDose: "150-200 ml",
+        intervals: [
+          { time: "06:00", younger: true, older: true, note: "Bliźnięta: 180-200ml | Starsze: 150-200ml" },
+          { time: "11:00", younger: true, older: true, note: "Bliźnięta: 180-200ml | Starsze: 150-200ml" },
+          { time: "16:00", younger: true, older: true, note: "Bliźnięta: 180-200ml | Starsze: 150-200ml" },
+          { time: "21:00", younger: true, older: true, note: "Bliźnięta: 180-200ml | Starsze: 150-200ml" },
+          { time: "01:00", younger: true, older: false, note: "Młodsze bliźnięta: 180-200ml. Przerwa nocna 5 godzin do 6:00." }
+        ]
+      }
+    };
+
+    class LambFeedingApp {
+      constructor() {
+        this.currentStageId = "day2";
+        this.currentTime = new Date();
+        // Start precisely around the first evening feeding context of the user (6 PM / 18:00)
+        this.currentTime.setHours(18, 0, 0, 0);
+        
+        // Load initial state or local persistence safely
+        this.feedingsState = {};
+        this.historyLog = [];
+        this.soundEnabled = true;
+        this.alarmAudio = null;
+        this.alarmIntervalId = null;
+        this.isAlarmTriggered = false;
+        
+        this.init();
+      }
+
+      init() {
+        this.loadState();
+        this.setupAudio();
+        this.renderDayPills();
+        this.renderTimeline();
+        this.updateClockDisplay();
+        this.renderHistory();
+        
+        // Start simulated timer loop (1 second of real-world equals 2 minutes in-app for smoother simulation,
+        // or matches clock updates).
+        setInterval(() => {
+          // Normal flow increments real clock slightly
+          this.currentTime.setSeconds(this.currentTime.getSeconds() + 10);
+          this.updateClockDisplay();
+          this.checkForAlarm();
+        }, 1000);
+
+        // Bind switches
+        document.getElementById('sound-toggle').addEventListener('change', (e) => {
+          this.soundEnabled = e.target.checked;
+          this.saveState();
+        });
+      }
+
+      setupAudio() {
+        // Safe Web Audio API synthesizer for retro digital alarm sound (works on all devices and sandbox iframe)
+        this.alarmAudio = {
+          play: () => {
+            if (!this.soundEnabled) return;
+            try {
+              const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+              const playBeep = (freq, duration, delay) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+              };
+              // Double beep sound pattern
+              playBeep(880, 0.15, 0);
+              playBeep(880, 0.15, 0.2);
+            } catch (e) {
+              console.log("Audio not allowed yet or not supported", e);
+            }
+          }
+        };
+      }
+
+      loadState() {
+        try {
+          const savedFeedings = localStorage.getItem('lamb_feedings_state');
+          const savedHistory = localStorage.getItem('lamb_feedings_log');
+          const savedStage = localStorage.getItem('lamb_current_stage');
+          
+          if (savedFeedings) this.feedingsState = JSON.parse(savedFeedings);
+          if (savedHistory) this.historyLog = JSON.parse(savedHistory);
+          if (savedStage) this.currentStageId = savedStage;
+        } catch (e) {
+          console.warn("localStorage safe-guard triggered.", e);
+        }
+      }
+
+      saveState() {
+        try {
+          localStorage.setItem('lamb_feedings_state', JSON.stringify(this.feedingsState));
+          localStorage.setItem('lamb_feedings_log', JSON.stringify(this.historyLog));
+          localStorage.setItem('lamb_current_stage', this.currentStageId);
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      resetData() {
+        if (confirm("Czy na pewno chcesz wyczyścić historię karmienia i zacząć od nowa?")) {
+          this.feedingsState = {};
+          this.historyLog = [];
+          this.currentStageId = "day2";
+          this.currentTime = new Date();
+          this.currentTime.setHours(18, 0, 0, 0);
+          this.saveState();
+          this.renderDayPills();
+          this.renderTimeline();
+          this.renderHistory();
+        }
+      }
+
+      switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+        
+        document.getElementById(`tab-${tabId}`).classList.add('active');
+        document.getElementById(`view-${tabId}`).style.display = 'block';
+      }
+
+      renderDayPills() {
+        const container = document.getElementById('day-selector');
+        container.innerHTML = '';
+        
+        Object.values(STAGES).forEach(stage => {
+          const pill = document.createElement('div');
+          pill.className = `day-pill ${stage.id === this.currentStageId ? 'active' : ''}`;
+          pill.innerText = stage.label;
+          pill.onclick = () => {
+            this.currentStageId = stage.id;
+            this.saveState();
+            this.renderDayPills();
+            this.renderTimeline();
+          };
+          container.appendChild(pill);
+        });
+      }
+
+      updateClockDisplay() {
+        const hh = String(this.currentTime.getHours()).padStart(2, '0');
+        const mm = String(this.currentTime.getMinutes()).padStart(2, '0');
+        document.getElementById('clock-display').innerText = `${hh}:${mm}`;
+      }
+
+      simulateTimeStep(hours) {
+        this.currentTime.setHours(this.currentTime.getHours() + hours);
+        this.updateClockDisplay();
+        this.renderTimeline();
+        this.checkForAlarm();
+      }
+
+      playTestAlarm() {
+        this.alarmAudio.play();
+        alert("Dźwięk przetestowany pomyślnie!");
+      }
+
+      getStageData() {
+        return STAGES[this.currentStageId] || STAGES.DAY2;
+      }
+
+      renderTimeline() {
+        const container = document.getElementById('timeline-container');
+        container.innerHTML = '';
+        
+        const stage = this.getStageData();
+        const intervals = stage.intervals;
+        
+        // Find next upcoming feeding
+        let nextIndex = -1;
+        const currentHour = this.currentTime.getHours();
+        const currentMin = this.currentTime.getMinutes();
+        const currentTotalMins = currentHour * 60 + currentMin;
+
+        // Calculate differences to find the closest upcoming feeding
+        let minDiff = 24 * 60; // Max minutes in a day
+        
+        intervals.forEach((interval, idx) => {
+          const [h, m] = interval.time.split(':').map(Number);
+          const intervalMins = h * 60 + m;
+          let diff = intervalMins - currentTotalMins;
+          
+          // If the feeding is earlier today, treat it as tomorrow's candidate
+          if (diff < 0) {
+            diff += 24 * 60;
+          }
+          
+          if (diff < minDiff) {
+            minDiff = diff;
+            nextIndex = idx;
+          }
+        });
+
+        intervals.forEach((interval, idx) => {
+          const stateKey = `${this.currentStageId}_${interval.time}`;
+          const currentStatus = this.feedingsState[stateKey] || 'pending'; // pending, done, skipped
+          
+          const isNextUp = (idx === nextIndex) && (currentStatus === 'pending');
+          
+          const item = document.createElement('div');
+          item.className = `timeline-item ${isNextUp ? 'next-up' : ''} ${currentStatus === 'done' ? 'completed' : ''} ${currentStatus === 'skipped' ? 'skipped' : ''}`;
+          
+          let statusText = 'Oczekuje';
+          let statusClass = 'pending';
+          if (currentStatus === 'done') {
+            statusText = 'Ukończone';
+            statusClass = 'done';
+          } else if (currentStatus === 'skipped') {
+            statusText = 'Pominięte';
+            statusClass = 'skip';
+          } else if (isNextUp) {
+            statusText = 'Następne Karmienie';
+            statusClass = 'next';
+          }
+
+          item.innerHTML = `
+            <div class="item-top">
+              <div class="time-badge">
+                <i data-lucide="clock" style="width: 18px; height: 18px;"></i>
+                <span>${interval.time}</span>
+              </div>
+              <span class="status-badge ${statusClass}">${statusText}</span>
+            </div>
+            
+            <p style="font-size: 0.85rem; font-weight: 500; color: #475569;">${interval.note}</p>
+            
+            <div class="item-details">
+              ${interval.younger ? `
+                <div class="lamb-dose-row">
+                  <span class="lamb-name"><i data-lucide="sparkles" style="color: var(--brand); width: 14px; height: 14px;"></i> Młodsze bliźnięta</span>
+                  <span class="dose-value">${stage.youngerDose} na szt.</span>
+                </div>
+              ` : ''}
+              ${interval.older ? `
+                <div class="lamb-dose-row">
+                  <span class="lamb-name"><i data-lucide="shield" style="color: var(--accent); width: 14px; height: 14px;"></i> Starsze jagnię</span>
+                  <span class="dose-value">${stage.olderDose} (uzupełnienie)</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="item-actions">
+              ${currentStatus === 'pending' ? `
+                <button class="action-btn btn-confirm" onclick="app.setFeedingState('${interval.time}', 'done')">
+                  <i data-lucide="check-circle-2" style="width: 16px; height: 16px;"></i> Podane
+                </button>
+                <button class="action-btn btn-skip" onclick="app.setFeedingState('${interval.time}', 'skipped')">
+                  <i data-lucide="slash" style="width: 16px; height: 16px;"></i> Pomiń
+                </button>
+              ` : `
+                <button class="action-btn btn-undo" onclick="app.setFeedingState('${interval.time}', 'pending')">
+                  <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i> Przywróć status
+                </button>
+              `}
+            </div>
+          `;
+          
+          container.appendChild(item);
+        });
+        
+        lucide.createIcons();
+      }
+
+      setFeedingState(time, status) {
+        const stateKey = `${this.currentStageId}_${time}`;
+        this.feedingsState[stateKey] = status;
+        
+        // Log action in history
+        const stage = this.getStageData();
+        const interval = stage.intervals.find(i => i.time === time);
+        
+        if (status !== 'pending') {
+          const logEntry = {
+            id: Date.now(),
+            time: new Date().toLocaleTimeString('pl-PL', {hour: '2-digit', minute:'2-digit'}),
+            date: new Date().toLocaleDateString('pl-PL'),
+            stageLabel: stage.label,
+            feedingTime: time,
+            status: status,
+            younger: interval.younger ? stage.youngerDose : null,
+            older: interval.older ? stage.olderDose : null
+          };
+          this.historyLog.unshift(logEntry);
+        } else {
+          // Remove old log entry if restored
+          this.historyLog = this.historyLog.filter(log => !(log.feedingTime === time && log.stageLabel === stage.label));
+        }
+
+        this.saveState();
+        this.renderTimeline();
+        this.renderHistory();
+      }
+
+      checkForAlarm() {
+        if (this.isAlarmTriggered) return;
+        
+        const stage = this.getStageData();
+        const currentHour = this.currentTime.getHours();
+        const currentMin = this.currentTime.getMinutes();
+        const currentTimeStr = `${String(currentHour).padStart(2, '0')}:${String(currentMin).padStart(2, '0')}`;
+        
+        const match = stage.intervals.find(i => i.time === currentTimeStr);
+        if (match) {
+          const stateKey = `${this.currentStageId}_${currentTimeStr}`;
+          const currentStatus = this.feedingsState[stateKey] || 'pending';
+          
+          if (currentStatus === 'pending') {
+            this.triggerAlarm(match);
+          }
+        }
+      }
+
+      triggerAlarm(feeding) {
+        this.isAlarmTriggered = true;
+        
+        // Play beep sound immediately and setup interval repeats
+        this.alarmAudio.play();
+        this.alarmIntervalId = setInterval(() => {
+          this.alarmAudio.play();
+        }, 3000);
+
+        // Display screen overlay
+        const overlay = document.getElementById('alarm-screen');
+        const desc = document.getElementById('alarm-desc');
+        
+        desc.innerHTML = `
+          <strong>Pora karmienia: ${feeding.time}</strong><br>
+          ${feeding.note}
+        `;
+        overlay.style.display = 'flex';
+      }
+
+      stopAlarmAndConfirm() {
+        this.dismissAlarm();
+        
+        // Find current matching timeline hour to auto-confirm
+        const stage = this.getStageData();
+        const currentHour = this.currentTime.getHours();
+        const currentMin = this.currentTime.getMinutes();
+        
+        // Find matching or closest interval to mark done
+        let closest = stage.intervals[0];
+        let minDiff = 24 * 60;
+        const totalMins = currentHour * 60 + currentMin;
+
+        stage.intervals.forEach(interval => {
+          const [h, m] = interval.time.split(':').map(Number);
+          const diff = Math.abs((h * 60 + m) - totalMins);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closest = interval;
+          }
+        });
+
+        this.setFeedingState(closest.time, 'done');
+      }
+
+      dismissAlarm() {
+        this.isAlarmTriggered = false;
+        if (this.alarmIntervalId) {
+          clearInterval(this.alarmIntervalId);
+          this.alarmIntervalId = null;
+        }
+        document.getElementById('alarm-screen').style.display = 'none';
+      }
+
+      renderHistory() {
+        // Aggregate counter stats
+        const doneFeedings = Object.entries(this.feedingsState).filter(([key, val]) => val === 'done');
+        
+        let youngerDoneCount = 0;
+        let olderDoneCount = 0;
+        let youngerTotalExpected = 0;
+        let olderTotalExpected = 0;
+
+        // Calculate expected based on selected stage layout
+        const stage = this.getStageData();
+        stage.intervals.forEach(i => {
+          if (i.younger) youngerTotalExpected++;
+          if (i.older) olderTotalExpected++;
+        });
+
+        // Loop and sum actual done counts for current stage
+        doneFeedings.forEach(([key, val]) => {
+          if (key.startsWith(this.currentStageId)) {
+            const time = key.split('_')[1];
+            const interval = stage.intervals.find(i => i.time === time);
+            if (interval) {
+              if (interval.younger) youngerDoneCount++;
+              if (interval.older) olderDoneCount++;
+            }
+          }
+        });
+
+        document.getElementById('stats-younger').innerText = `${youngerDoneCount} / ${youngerTotalExpected}`;
+        document.getElementById('stats-older').innerText = `${olderDoneCount} / ${olderTotalExpected}`;
+
+        // Render detailed event log
+        const logContainer = document.getElementById('history-log');
+        logContainer.innerHTML = '';
+
+        if (this.historyLog.length === 0) {
+          logContainer.innerHTML = `
+            <div class="empty-state">
+              <p>Brak zapisanych zdarzeń. Kliknij "Podane" w sekcji grafik, aby zapisać czynność.</p>
+            </div>
+          `;
+          return;
+        }
+
+        this.historyLog.forEach(log => {
+          const item = document.createElement('div');
+          item.className = 'history-item';
+          
+          let details = [];
+          if (log.younger) details.push(`Bliźnięta: ${log.younger}`);
+          if (log.older) details.push(`Starsze: ${log.older}`);
+
+          item.innerHTML = `
+            <div>
+              <strong>${log.date} o ${log.time}</strong> - ${log.stageLabel} (${log.feedingTime})<br>
+              <span style="color: var(--muted); font-size: 0.75rem;">${details.join(' | ')}</span>
+            </div>
+            <div>
+              <span style="font-weight: 700; color: ${log.status === 'done' ? 'var(--brand)' : 'var(--danger)'}">
+                ${log.status === 'done' ? 'PODANE' : 'POMINIĘTE'}
+              </span>
+            </div>
+          `;
+          logContainer.appendChild(item);
+        });
+      }
+    }
+
+    // Initialize globally
+    const app = new LambFeedingApp();
+  </script>
+</body>
+</html>
