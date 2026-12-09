@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Asystent Owczarza - Karmienie Jagniąt</title>
 
-  <!-- Ustawienia PWA dla iPhone (pełny ekran i ikona) -->
+  <!-- PWA dla iOS -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Jagnięta">
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23059669'/><text y='.9em' font-size='70' x='15'>🍼</text></svg>">
 
-  <!-- Czcionka i ikony Lucide -->
+  <!-- Czcionka i ikony -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -96,13 +96,13 @@
       justify-content: center;
     }
 
-    /* KARTA GŁÓWNA - NAJBLIŻSZE KARMIENIE (WIDOCZNA BEZ SCROLLOWANIA) */
+    /* KARTA GŁÓWNA - NAJBLIŻSZE KARMIENIE (NA SAMYM SZCZYCIE) */
     .hero-card {
       background: linear-gradient(145deg, #ffffff, #f0fdf4);
       border: 2px solid var(--brand);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.1), var(--shadow);
       display: flex;
       flex-direction: column;
@@ -161,7 +161,7 @@
     }
 
     .hero-dose-chip {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 10px;
@@ -215,18 +215,19 @@
       gap: 4px;
     }
 
-    /* Pasek ostrzegawczy o zablokowanym ekranie */
-    .night-warning {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
+    /* Pasek ostrzegawczy o dzwonku w iPhone */
+    .mute-switch-alert {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
       border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 14px;
-      font-size: 0.75rem;
-      color: #1e40af;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: #92400e;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
+      line-height: 1.4;
     }
 
     /* Panel dźwięku i testu */
@@ -234,8 +235,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 14px;
-      margin-bottom: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -244,28 +245,52 @@
     }
 
     .sound-info-text h3 {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
     .sound-info-text p {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
     .test-alarm-btn {
-      background: var(--brand-light);
-      border: 1px solid var(--brand);
-      color: var(--brand-dark);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      background: var(--brand);
+      border: none;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
       white-space: nowrap;
+    }
+
+    .test-alarm-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Powiadomienie toast o teście dźwięku */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 1000;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      display: none;
+      align-items: center;
+      gap: 8px;
     }
 
     /* Zakładki nawigacyjne */
@@ -274,7 +299,7 @@
       background: #f1f5f9;
       padding: 3px;
       border-radius: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .tab-btn {
@@ -549,7 +574,7 @@
 
   <div class="container">
 
-    <!-- NAJBLIŻSZE KARMIENIE - ZAWSZE NA SAMEJ GÓRZE (ZERO SCROLLOWANIA) -->
+    <!-- NAJBLIŻSZE KARMIENIE - NA SAMEJ GÓRZE -->
     <div id="hero-next-feeding" class="hero-card">
       <div class="hero-top">
         <span class="hero-badge"><i data-lucide="clock" style="width: 12px; height: 12px;"></i> NAJBLIŻSZE KARMIENIE</span>
@@ -558,9 +583,7 @@
 
       <div class="hero-body">
         <div class="hero-time" id="hero-time">--:--</div>
-        <div class="hero-details" id="hero-details">
-          <!-- Wstrzykiwane przez JS: dawki mleka -->
-        </div>
+        <div class="hero-details" id="hero-details"></div>
       </div>
 
       <p id="hero-note" style="font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-top: -4px;"></p>
@@ -575,21 +598,23 @@
       </div>
     </div>
 
-    <!-- Przypomnienie o nocy na iPhonie -->
-    <div class="night-warning">
-      <i data-lucide="moon" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
-      <span><strong>Ważne na noc:</strong> Zablokowany iPhone usypia Safari. Na nocną pobudkę o <strong>03:00</strong> nastaw też tradycyjny budzik w telefonie!</span>
+    <!-- OSTRZEŻENIE O DŹWIĘKU NA IPHONE -->
+    <div class="mute-switch-alert">
+      <i data-lucide="volume-x" style="width: 18px; height: 18px; flex-shrink: 0; color: #b45309;"></i>
+      <div>
+        <strong>Ważne na iPhone:</strong> Sprawdź boczny suwak na telefonie – jeśli widać <strong>czerwony kolor (tryb cichy)</strong>, głośnik jest wyciszony przez system. Wyłącz tryb cichy i pogłośnij telefon!
+      </div>
     </div>
 
-    <!-- Wyciszenie / Test dźwięku -->
+    <!-- Panel testu dźwięku -->
     <div class="sound-control-panel">
       <div class="sound-info-text">
-        <h3 id="audio-status-text">Alarm audio dla iOS</h3>
-        <p>Dotknij przycisku, by przetestować dzwonek</p>
+        <h3 id="audio-status-text">Głośny sygnał alarmowy</h3>
+        <p>Kliknij przycisk obok, by przetestować dźwięk</p>
       </div>
       <button class="test-alarm-btn" onclick="app.unlockAndTestAudio()">
-        <i data-lucide="volume-2" style="width: 14px; height: 14px;"></i>
-        Przetestuj alarm
+        <i data-lucide="bell-ring" style="width: 15px; height: 15px;"></i>
+        Testuj dźwięk
       </button>
     </div>
 
@@ -609,7 +634,7 @@
       </button>
     </div>
 
-    <!-- WIDOK: PEŁNY HARMONOGRAM -->
+    <!-- WIDOK: HARMONOGRAM -->
     <div id="view-schedule" class="tab-content">
       <div class="day-selector-pills" id="day-selector"></div>
       <div class="timeline" id="timeline-container"></div>
@@ -620,7 +645,7 @@
       <div class="tips-card" style="border-top: 4px solid var(--warning);">
         <h3><i data-lucide="alert-circle" style="color: var(--warning);"></i> Na co uważać w najbliższych dobach?</h3>
         <ul>
-          <li><strong>Biegunka:</strong> Jeśli stolec stanie się wodnisty/żółtawy, zmniejsz porcję mleka o połowę i uzupełnij ciepłą wodą z glukozą/elektrolitami.</li>
+          <li><strong>Biegunka:</strong> Jeśli stolec stanie się wodnisty/żółtawy, zmniejsz porcję mleka o połowę i uzupełnij ciepłą wodą z glukozą lub elektrolitami.</li>
           <li><strong>Piszczenie po karmieniu:</strong> Zdrowe jagnię zasypia w cieple. Ciągłe piszczenie oznacza zimno lub za małą porcję.</li>
           <li><strong>Temperatura ciała:</strong> Jeśli jagnię stoi osowiałe – zmierz temperaturę (prawidłowa: 39–40°C).</li>
         </ul>
@@ -659,6 +684,12 @@
       </button>
     </div>
 
+  </div>
+
+  <!-- Toast powiadomienia -->
+  <div id="toast-box" class="toast-msg">
+    <i data-lucide="check" style="width: 16px; height: 16px; color: #4ade80;"></i>
+    <span id="toast-text">Dźwięk wyemitowany!</span>
   </div>
 
   <!-- Pełny ekran alarmu -->
@@ -746,16 +777,17 @@
         this.renderTimeline();
         this.renderHistory();
 
-        // Autoodblokowanie Web Audio dla Safari iOS
-        const unlockHandler = () => {
+        // Bezpieczne odblokowanie AudioContext w iOS przy pierwszym dotknięciu
+        const unlockIOSAudio = () => {
           this.initAudioContext();
-          document.removeEventListener('touchstart', unlockHandler);
-          document.removeEventListener('click', unlockHandler);
+          document.removeEventListener('touchstart', unlockIOSAudio);
+          document.removeEventListener('touchend', unlockIOSAudio);
+          document.removeEventListener('click', unlockIOSAudio);
         };
-        document.addEventListener('touchstart', unlockHandler, { passive: true });
-        document.addEventListener('click', unlockHandler, { passive: true });
+        document.addEventListener('touchstart', unlockIOSAudio, { passive: true });
+        document.addEventListener('touchend', unlockIOSAudio, { passive: true });
+        document.addEventListener('click', unlockIOSAudio, { passive: true });
 
-        // Timer główny
         setInterval(() => {
           this.updateClock();
           this.renderHeroCard();
@@ -768,56 +800,82 @@
       }
 
       initAudioContext() {
-        if (!this.audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) this.audioCtx = new AudioContextClass();
+        try {
+          if (!this.audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              this.audioCtx = new AudioContextClass();
+            }
+          }
+          if (this.audioCtx && this.audioCtx.state === 'suspended') {
+            this.audioCtx.resume();
+          }
+        } catch (e) {
+          console.warn("Błąd inicjalizacji audio:", e);
         }
-        if (this.audioCtx && this.audioCtx.state === 'suspended') {
-          this.audioCtx.resume();
-        }
-        const statusEl = document.getElementById('audio-status-text');
-        if (statusEl) statusEl.innerText = "Alarm dźwiękowy: AKTYWNY";
       }
 
-      playAudioBeep() {
-        if (!this.soundEnabled) return;
+      showToast(text) {
+        const toast = document.getElementById('toast-box');
+        const textEl = document.getElementById('toast-text');
+        if (toast && textEl) {
+          textEl.innerText = text;
+          toast.style.display = 'flex';
+          setTimeout(() => {
+            toast.style.display = 'none';
+          }, 3000);
+        }
+      }
+
+      // Bezpośredni, głośny generator syreny alarmowej dla Safari
+      playSirenSound() {
         this.initAudioContext();
-        if (!this.audioCtx) return;
+        if (!this.audioCtx) {
+          this.showToast("Brak wsparcia audio w przeglądarce");
+          return;
+        }
 
         try {
           const ctx = this.audioCtx;
-          if (ctx.state === 'suspended') ctx.resume();
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
 
-          const playTone = (freq, startOffset, duration) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
-            gain.gain.setValueAtTime(0.4, ctx.currentTime + startOffset);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(ctx.currentTime + startOffset);
-            osc.stop(ctx.currentTime + startOffset + duration);
-          };
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
 
-          playTone(880, 0, 0.2);
-          playTone(1174.66, 0.22, 0.25);
-          playTone(880, 0.5, 0.2);
-          playTone(1174.66, 0.72, 0.35);
+          osc.type = 'square'; // Wyrazisty, głośny ton przypominający budzik
+          
+          // Podwójny sygnał (pisk wysoki i niższy)
+          osc.frequency.setValueAtTime(987.77, now); // B5
+          osc.frequency.setValueAtTime(1318.51, now + 0.15); // E6
+          osc.frequency.setValueAtTime(987.77, now + 0.35); // B5
+          osc.frequency.setValueAtTime(1318.51, now + 0.50); // E6
+
+          gain.gain.setValueAtTime(0.5, now);
+          gain.gain.setValueAtTime(0.5, now + 0.7);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.8);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.85);
 
           if ("vibrate" in navigator) {
-            navigator.vibrate([200, 100, 200, 100, 400]);
+            navigator.vibrate([250, 100, 250, 100, 400]);
           }
-        } catch (e) {
-          console.warn(e);
+
+          this.showToast("Dźwięk wyemitowany! (Sprawdź boczny suwak)");
+        } catch (err) {
+          console.error("Błąd odtwarzania:", err);
+          this.showToast("Błąd audio: " + err.message);
         }
       }
 
       unlockAndTestAudio() {
-        this.initAudioContext();
-        this.playAudioBeep();
-        alert("Dźwięk przetestowany pomyślnie!");
+        this.playSirenSound();
       }
 
       updateClock() {
@@ -827,7 +885,6 @@
         document.getElementById('clock-display').innerText = `${hh}:${mm}`;
       }
 
-      /* DYNAMICZNA KARTA GŁÓWNA - NASTĘPNE KARMIENIE */
       renderHeroCard() {
         const stage = STAGES[this.currentStageId.toUpperCase()] || STAGES.DAY1_2_NIGHT;
         const now = new Date();
@@ -836,7 +893,6 @@
         let upcomingPending = null;
         let minDiff = 24 * 60;
 
-        // Szukanie najbliższego karmienia, które wciąż ma status 'pending'
         stage.intervals.forEach(interval => {
           const stateKey = `${this.currentStageId}_${interval.time}`;
           const status = this.feedingsState[stateKey] || 'pending';
@@ -876,7 +932,6 @@
         const itv = upcomingPending.interval;
         heroTimeEl.innerText = itv.time;
 
-        // Formatowanie licznika czasu
         const diff = upcomingPending.diffMinutes;
         if (diff === 0) {
           heroCountdownEl.innerText = "TERAZ!";
@@ -894,7 +949,6 @@
           heroCountdownEl.style.color = "var(--brand-dark)";
         }
 
-        // Dawki
         let detailsHtml = '';
         if (itv.younger) {
           detailsHtml += `
@@ -1041,8 +1095,8 @@
 
       triggerAlarm(feeding) {
         this.isAlarmTriggered = true;
-        this.playAudioBeep();
-        this.alarmIntervalId = setInterval(() => this.playAudioBeep(), 2500);
+        this.playSirenSound();
+        this.alarmIntervalId = setInterval(() => this.playSirenSound(), 2000);
 
         if ("Notification" in window && Notification.permission === "granted") {
           new Notification("Czas na Karmienie Jagniąt!", {
@@ -1076,9 +1130,9 @@
 
       loadState() {
         try {
-          const savedFeedings = localStorage.getItem('lamb_feedings_state_v4');
-          const savedHistory = localStorage.getItem('lamb_feedings_log_v4');
-          const savedStage = localStorage.getItem('lamb_current_stage_v4');
+          const savedFeedings = localStorage.getItem('lamb_feedings_state_v5');
+          const savedHistory = localStorage.getItem('lamb_feedings_log_v5');
+          const savedStage = localStorage.getItem('lamb_current_stage_v5');
           if (savedFeedings) this.feedingsState = JSON.parse(savedFeedings);
           if (savedHistory) this.historyLog = JSON.parse(savedHistory);
           if (savedStage && STAGES[savedStage.toUpperCase()]) this.currentStageId = savedStage;
@@ -1087,9 +1141,9 @@
 
       saveState() {
         try {
-          localStorage.setItem('lamb_feedings_state_v4', JSON.stringify(this.feedingsState));
-          localStorage.setItem('lamb_feedings_log_v4', JSON.stringify(this.historyLog));
-          localStorage.setItem('lamb_current_stage_v4', this.currentStageId);
+          localStorage.setItem('lamb_feedings_state_v5', JSON.stringify(this.feedingsState));
+          localStorage.setItem('lamb_feedings_log_v5', JSON.stringify(this.historyLog));
+          localStorage.setItem('lamb_current_stage_v5', this.currentStageId);
         } catch (e) {}
       }
 
